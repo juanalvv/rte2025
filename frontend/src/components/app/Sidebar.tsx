@@ -4,7 +4,7 @@ import { Separator } from "@/components/ui/separator"
 import { useLocation, Link } from "react-router-dom"
 import { Home, FileText, Settings, BarChart2, LogOut } from "lucide-react"
 
-export default function Sidebar() {
+export default function Sidebar({ onClose }: { onClose?: () => void }) {
   const location = useLocation()
 
   const links = [
@@ -15,9 +15,9 @@ export default function Sidebar() {
   ]
 
   return (
-    <div className="flex flex-col w-64 bg-white border-r border-gray-200 p-6">
+    <div className="flex flex-col w-64 bg-white border-r border-gray-200 p-4 sm:p-6 h-screen">
       {/* Header */}
-    <h2 className="text-2xl font-bold mb-6 bg-gradient-to-r from-red-500 via-orange-500 to-yellow-400 bg-clip-text text-transparent">
+    <h2 className="text-lg sm:text-2xl font-bold mb-6 bg-gradient-to-r from-red-500 via-orange-500 to-yellow-400 bg-clip-text text-transparent">
         FireForm
     </h2>
       <Separator className="mb-6" />
@@ -25,11 +25,11 @@ export default function Sidebar() {
       {/* Navigation */}
       <nav className="flex flex-col space-y-2">
         {links.map(({ to, label, icon: Icon }) => (
-          <Link key={to} to={to}>
+          <Link key={to} to={to} onClick={onClose}>
             <Button
               variant={location.pathname === to ? "secondary" : "ghost"}
               className={cn(
-                "w-full justify-start gap-2 text-gray-700",
+                "w-full justify-start gap-2 text-gray-700 text-sm sm:text-base",
                 location.pathname === to && "bg-gray-100 text-gray-900 font-medium"
               )}
             >
@@ -43,8 +43,8 @@ export default function Sidebar() {
         
       {/* Footer */}
       <div className="mt-auto pt-6">
-        <Link to="/">
-          <Button variant="destructive" className="w-full gap-2">
+        <Link to="/" onClick={onClose}>
+          <Button variant="destructive" className="w-full gap-2 text-sm sm:text-base">
             <LogOut className="h-4 w-4" />
             Exit
           </Button>

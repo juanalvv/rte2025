@@ -115,7 +115,7 @@ export default function Transcription() {
       sourceRef.current = source
       const processor = ctx.createScriptProcessor(4096, 1, 1)
       processorRef.current = processor
-      processor.onaudioprocess = (e) => {
+      processor.onaudioprocess = (e: any) => {
         const input = e.inputBuffer.getChannelData(0)
         chunksRef.current.push(new Float32Array(input))
       }
@@ -267,48 +267,48 @@ export default function Transcription() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-8">
-      <div className="mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight">Transcription</h1>
-        <p className="text-slate-500">Record as long as you want. WAV uploads via local proxy.</p>
+    <div className="max-w-4xl mx-auto px-3 sm:px-4 py-6 sm:py-8">
+      <div className="mb-4 sm:mb-6">
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">Transcription</h1>
+        <p className="text-sm sm:text-base text-slate-500">Record as long as you want. WAV uploads via local proxy.</p>
       </div>
 
-      <div className="bg-white shadow-sm ring-1 ring-slate-200 rounded-xl p-4 md:p-6 space-y-4">
-        <div className="flex items-center gap-3">
+      <div className="bg-white shadow-sm ring-1 ring-slate-200 rounded-xl p-3 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
           {!recording ? (
-            <button className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow-sm disabled:opacity-50" onClick={startRecording} disabled={busy}>
+            <button className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2 bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-lg shadow-sm disabled:opacity-50 text-sm sm:text-base" onClick={startRecording} disabled={busy}>
               <span className="w-2 h-2 rounded-full bg-green-300 animate-pulse"></span>
               Start Recording
             </button>
           ) : (
-            <button className="inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-lg shadow-sm" onClick={stopAndTranscribe}>
+            <button className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2 bg-rose-600 hover:bg-rose-700 text-white px-3 sm:px-4 py-2 rounded-lg shadow-sm text-sm sm:text-base" onClick={stopAndTranscribe}>
               <span className="w-2 h-2 rounded-full bg-rose-300 animate-ping"></span>
               Stop & Transcribe
             </button>
           )}
-          <div className="text-slate-500 text-sm">{recording ? `Recording… ${seconds}s` : (seconds ? `Recorded ${seconds}s` : 'Idle')}</div>
-          {busy && <div className="text-slate-500 text-sm">Transcribing…</div>}
-          <button className="ml-auto text-sm text-slate-500 hover:text-slate-700" onClick={resetAll} title="Reset">Reset</button>
+          <div className="text-slate-500 text-xs sm:text-sm">{recording ? `Recording… ${seconds}s` : (seconds ? `Recorded ${seconds}s` : 'Idle')}</div>
+          {busy && <div className="text-slate-500 text-xs sm:text-sm">Transcribing…</div>}
+          <button className="text-xs sm:text-sm text-slate-500 hover:text-slate-700 sm:ml-auto" onClick={resetAll} title="Reset">Reset</button>
         </div>
 
         {errorMsg && (
-          <div className="text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-3 text-sm whitespace-pre-wrap">{errorMsg}</div>
+          <div className="text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-3 text-xs sm:text-sm whitespace-pre-wrap">{errorMsg}</div>
         )}
 
         {transcript && (
           <div className="space-y-2">
-            <div className="text-sm font-medium text-slate-700">Transcript</div>
-            <pre className="bg-slate-50 border border-slate-200 rounded-lg p-3 whitespace-pre-wrap font-mono text-sm">{transcript}</pre>
+            <div className="text-xs sm:text-sm font-medium text-slate-700">Transcript</div>
+            <pre className="bg-slate-50 border border-slate-200 rounded-lg p-2 sm:p-3 whitespace-pre-wrap font-mono text-xs sm:text-sm overflow-x-auto">{transcript}</pre>
             {txtUrl && (
-              <div className="flex gap-3">
-                <a className="inline-flex items-center gap-2 text-blue-700 hover:text-blue-800 text-sm" href={txtUrl} download="transcript.txt">Download transcript.txt</a>
-                <button className="text-sm text-slate-600 hover:text-slate-800" onClick={() => navigator.clipboard && navigator.clipboard.writeText(transcript)}>Copy</button>
+              <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
+                <a className="inline-flex items-center justify-center sm:justify-start gap-2 text-blue-700 hover:text-blue-800 text-xs sm:text-sm" href={txtUrl} download="transcript.txt">Download transcript.txt</a>
+                <button className="text-xs sm:text-sm text-slate-600 hover:text-slate-800" onClick={() => navigator.clipboard && navigator.clipboard.writeText(transcript)}>Copy</button>
               </div>
             )}
-            <div className="text-xs text-slate-500">
+            <div className="text-xs text-slate-500 overflow-x-auto">
               {saving ? 'Saving transcript to disk…' : savedPath ? (
                 <>
-                  Saved: <code>{savedPath}</code> · Latest: <code>{latestPath || 'data/transcripts/transcript.txt'}</code>
+                  Saved: <code className="break-all">{savedPath}</code> · Latest: <code className="break-all">{latestPath || 'data/transcripts/transcript.txt'}</code>
                 </>
               ) : saveError ? (
                 <span className="text-rose-600">Save failed: {saveError}</span>
@@ -318,19 +318,19 @@ export default function Transcription() {
         )}
       </div>
 
-      <p className="text-xs text-slate-400 mt-4">Proxy: {API_BASE} (required). Endpoint: {ENDPOINT_PATH}. Model: {MODEL_ID}.</p>
+      <p className="text-xs text-slate-400 mt-3 sm:mt-4 overflow-x-auto">Proxy: {API_BASE} (required). Endpoint: {ENDPOINT_PATH}. Model: {MODEL_ID}.</p>
 
 
       <div>
       {templates.length === 0 ? (
-        <div className="text-sm text-slate-500 mt-4">No templates available.</div>
+        <div className="text-xs sm:text-sm text-slate-500 mt-4">No templates available.</div>
       ) : (
         <div className="mt-6">
-          <h2 className="text-lg font-medium mb-2">Templates (select one or more)</h2>
+          <h2 className="text-base sm:text-lg font-medium mb-2">Templates (select one or more)</h2>
           <label className="text-xs text-slate-500 mb-2 block">Hold Ctrl/Cmd (or Shift) to select multiple</label>
           <select
         multiple
-        className="w-full border rounded-lg p-3 bg-white text-sm h-40 overflow-auto"
+        className="w-full border rounded-lg p-2 sm:p-3 bg-white text-xs sm:text-sm h-40 overflow-auto"
         aria-label="Select templates"
           >
         {templates.map((t, i) => (
@@ -343,7 +343,7 @@ export default function Transcription() {
       )}
       </div>
 
-      <Button className="mt-6" onClick={generateReport}>Generate Report</Button>
+      <Button className="mt-6 w-full sm:w-auto" onClick={generateReport}>Generate Report</Button>
     </div>
   )
 }
