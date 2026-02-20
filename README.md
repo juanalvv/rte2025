@@ -1,3 +1,5 @@
+# OUTDATED REPO: Please visit: [new repo](https://github.com/juanalvv/FireForm)
+
 # 🔥 FireForm
 
 FireForm is the 1st Place Winner of the Reboot the Earth hackathon, hosted by the United Nations (UN) and UC Santa Cruz (UCSC).
