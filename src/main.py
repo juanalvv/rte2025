@@ -1,5 +1,8 @@
 import os
-from backend import Fill  
+from backend import Fill
+from logger import setup_logger
+
+logger = setup_logger(__name__)  
 
 def run_pdf_fill_process(user_input: str, definitions: list, pdf_form_path: str):
     """
@@ -8,14 +11,14 @@ def run_pdf_fill_process(user_input: str, definitions: list, pdf_form_path: str)
     and returns the path to the newly created file.
     """
     
-    print("[1] Received request from frontend.")
-    print(f"[2] PDF template path: {pdf_form_path}")
+    logger.info("Received request from frontend.")
+    logger.debug(f"PDF template path: {pdf_form_path}")
     
     if not os.path.exists(pdf_form_path):
-        print(f"Error: PDF template not found at {pdf_form_path}")
+        logger.error(f"PDF template not found at {pdf_form_path}")
         return None # Or raise an exception
 
-    print("[3] Starting extraction and PDF filling process...")
+    logger.info("Starting extraction and PDF filling process...")
     try:
         output_name = Fill.fill_form(
             user_input=user_input,
@@ -23,14 +26,13 @@ def run_pdf_fill_process(user_input: str, definitions: list, pdf_form_path: str)
             pdf_form=pdf_form_path
         )
         
-        print("\n----------------------------------")
-        print(f"✅ Process Complete.")
-        print(f"Output saved to: {output_name}")
+        logger.info("Process Complete.")
+        logger.info(f"Output saved to: {output_name}")
         
         return output_name
         
     except Exception as e:
-        print(f"An error occurred during PDF generation: {e}")
+        logger.error(f"An error occurred during PDF generation: {e}")
         # Re-raise the exception so the frontend can handle it
         raise e
 

@@ -3,6 +3,9 @@ import requests
 from json_manager import JsonManager
 from input_manager import InputManager
 from pdfrw import PdfReader, PdfWriter
+from logger import setup_logger
+
+logger = setup_logger(__name__)
 
 
 
@@ -65,10 +68,9 @@ class textToJSON():
             # print(parsed_response)
             self.add_response_to_json(field, parsed_response)
             
-        print("----------------------------------")
-        print("\t[LOG] Resulting JSON created from the input text:")
-        print(json.dumps(self.__json, indent=2))
-        print("--------- extracted data ---------")
+        logger.info("Resulting JSON created from the input text:")
+        logger.info(json.dumps(self.__json, indent=2))
+        logger.debug("--------- extracted data ---------")
 
         return None
 
@@ -105,7 +107,7 @@ class textToJSON():
         if ";" not in plural_value:
             raise ValueError(f"Value is not plural, doesn't have ; separator, Value: {plural_value}")
         
-        print(f"\t[LOG]: Formating plural values for JSON, [For input {plural_value}]...")
+        logger.debug(f"Formatting plural values for JSON: {plural_value}")
         values = plural_value.split(";")
         
         # Remove trailing leading whitespace
@@ -115,7 +117,7 @@ class textToJSON():
                 clean_value = values[current].lstrip()
                 values[current] = clean_value
 
-        print(f"\t[LOG]: Resulting formatted list of values: {values}")
+        logger.debug(f"Resulting formatted list of values: {values}")
         
         return values
         

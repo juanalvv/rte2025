@@ -1,3 +1,7 @@
+from logger import setup_logger
+
+logger = setup_logger(__name__)
+
 
 class InputManager():
     def __init__(self):
@@ -11,5 +15,5 @@ class InputManager():
         except FileNotFoundError:
             raise FileNotFoundError(f"File not found at {file_path}")
         except Exception as e:
-            print(f"An error occurred: {e}")
+            logger.error(f"An error occurred: {e}")
         return content
