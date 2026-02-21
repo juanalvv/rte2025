@@ -13,16 +13,16 @@ export default function Home() {
         </div>
 
         <nav className="flex gap-10 text-gray-800 font-medium">
-          <Link to="/reports" className="hover:text-orange-500 transition">
+          <Link to="/dashboard/reports" className="hover:text-orange-500 transition">
             Reports
           </Link>
-          <Link to="/analytics" className="hover:text-orange-500 transition">
+          <Link to="/dashboard/analytics" className="hover:text-orange-500 transition">
             Analytics
           </Link>
           <Link to="/transcription" className="hover:text-orange-500 transition">
             Transcription
           </Link>
-          <Link to="/templates" className="hover:text-orange-500 transition">
+          <Link to="/dashboard/form-templates" className="hover:text-orange-500 transition">
             Form Templates
           </Link>
         </nav>
