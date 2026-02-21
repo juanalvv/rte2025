@@ -57,30 +57,38 @@ export default function TemplatesPage() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-white px-8">
-      <h1 className="text-4xl font-bold text-orange-500 mb-8">FireForm</h1>
+    <div className="flex flex-col items-center justify-start min-h-screen bg-white px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-orange-500 mb-4 sm:mb-8">FireForm</h1>
 
-      <div className="w-full max-w-3xl space-y-6">
-        <h2 className="text-2xl font-bold">Template ID: {id}</h2>
+      <div className="w-full max-w-2xl sm:max-w-3xl space-y-4 sm:space-y-6">
+        <h2 className="text-lg sm:text-2xl font-bold">Template ID: {id}</h2>
 
-        <div className="grid grid-cols-2 gap-4">
-          <Label htmlFor="template-name" className="font-medium">Template Name</Label>
-          <Label htmlFor="upload-document" className="font-medium">Upload Document</Label>
-          <Input id="template-name" value={template?.name} />
-          <Input id="upload-document" placeholder="upload document" type="file" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div>
+            <Label htmlFor="template-name" className="font-medium text-sm sm:text-base">Template Name</Label>
+            <Input id="template-name" value={template?.name} className="mt-2 text-sm" />
+          </div>
+          <div>
+            <Label htmlFor="upload-document" className="font-medium text-sm sm:text-base">Upload Document</Label>
+            <Input id="upload-document" placeholder="upload document" type="file" className="mt-2 text-sm" />
+          </div>
         </div>
-        <hr className="w-full my-4 border-gray-200 border-0.5" />
-        <p>Inputs in the template will be:</p>
+        <hr className="w-full my-3 sm:my-4 border-gray-200 border-0.5" />
+        <p className="text-sm sm:text-base">Inputs in the template will be:</p>
 
         {fields.map((field) => (
-          <div key={field.id} className="flex gap-5">
-            <Input value={field.label} onChange={(e) => {
-              const newLabel = e.target.value;
-              setFields(prev => prev.map(f => f.id === field.id ? { ...f, label: newLabel } : f));
-            }} />
+          <div key={field.id} className="flex flex-col sm:flex-row gap-3 sm:gap-5">
+            <Input 
+              value={field.label} 
+              onChange={(e) => {
+                const newLabel = e.target.value;
+                setFields(prev => prev.map(f => f.id === field.id ? { ...f, label: newLabel } : f));
+              }} 
+              className="flex-1 text-sm"
+            />
             <Button
               variant="outline"
-              className="ml-2 text-red-600"
+              className="ml-0 sm:ml-2 text-red-600 w-full sm:w-auto text-sm"
               onClick={() =>
                 setTemplates(prev =>
                   prev.map(t =>
@@ -91,26 +99,26 @@ export default function TemplatesPage() {
                 )
               }
             >
-              <Trash className="size-3.5" />
+              <Trash className="size-4 sm:size-3.5" />
             </Button>
           </div>
         ))}
 
         <Button
           variant="outline"
-          className="bg-orange-100 text-orange-700 hover:bg-orange-200"
+          className="bg-orange-100 text-orange-700 hover:bg-orange-200 w-full sm:w-auto text-sm"
           onClick={addField}
         >
           Add more
         </Button>
 
-        <div className="flex justify-end gap-5">
-          <Link to="/dashboard/form-templates">
-            <Button variant="outline" className="text-gray-700">
+        <div className="flex flex-col sm:flex-row justify-end gap-3 sm:gap-5 pt-4">
+          <Link to="/dashboard/form-templates" className="w-full sm:w-auto">
+            <Button variant="outline" className="text-gray-700 w-full sm:w-auto text-sm">
               Go Back
             </Button>
           </Link>
-          <Button className="bg-gradient-to-r from-orange-500 to-red-500 text-white" onClick={save}>
+          <Button className="bg-gradient-to-r from-orange-500 to-red-500 text-white w-full sm:w-auto text-sm" onClick={save}>
             Save Template
           </Button>
         </div>
